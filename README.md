@@ -20,8 +20,75 @@ sans modifier le code.
 
 ---
 
+## Configuration simple (5 minutes)
+
+Tu n'as besoin que de **trois informations**. Le reste a des valeurs par defaut.
+
+| Ce qu'il faut | Exemple | Ou le trouver |
+| --- | --- | --- |
+| URL de base de l'API | `https://ai.xrouters.xyz/v1` | page "API" ou "Endpoint" du fournisseur |
+| Cle API | `sk-...` | tableau de bord du fournisseur, section "API keys" |
+| Nom exact du modele | `XR/GPT-6.2-astra` | liste des modeles du fournisseur |
+
+### Les 6 commandes, dans l'ordre
+
+```powershell
+npm install
+```
+
+```powershell
+npm run build
+```
+
+```powershell
+npm run setup
+```
+
+```powershell
+npm run test-connection
+```
+
+```powershell
+claude mcp add vision-bridge --transport stdio -- node C:\Users\VOTRE_NOM\vision-bridge\dist\index.js serve
+```
+
+```powershell
+npm run install-skill
+```
+
+Puis redemarre Claude Code.
+
+### Ce que fait `npm run setup`
+
+Il pose 5 questions dans le terminal :
+
+1. **URL de base** : l'adresse de l'API, terminee par `/v1` le plus souvent.
+2. **Cle API** : la saisie est masquee (rien ne s'affiche pendant la frappe). C'est normal.
+3. **Modele** : le nom exact, copie depuis le catalogue du fournisseur.
+4. **Format** : laisse `openai-compatible`.
+5. **Chemin** : laisse `/chat/completions`.
+
+Resultat : un fichier ecrit **hors du projet**, dans
+`%APPDATA%\vision-bridge\vision-bridge.config.env`. Il ne part jamais sur GitHub.
+
+### Les trois regles a retenir
+
+1. **La cle ne se colle jamais dans une conversation.** Elle se tape dans le terminal pendant `setup`, ou se met dans le fichier de configuration.
+2. **Changer de fournisseur = relancer `npm run setup`.** Aucun code a modifier.
+3. **`npm run test-connection` doit repondre "Rouge".** Cette commande envoie une vraie image. Si elle repond autre chose, le modele ne voit pas les images : change de modele, pas de configuration.
+
+### Les deux commandes de test
+
+| Commande | Ce qu'elle verifie | Cout |
+| --- | --- | --- |
+| `npm run test-connection` | Ton URL, ta cle et ton modele fonctionnent vraiment avec une image | un appel facture par ton fournisseur |
+| `npm test` | 120 tests du code, sur un faux serveur local | gratuit, aucune cle |
+
+---
+
 ## Sommaire
 
+0. [Configuration simple (5 minutes)](#configuration-simple-5-minutes)
 1. [Ce que fait le projet](#1-ce-que-fait-le-projet)
 2. [Prerequis](#2-prerequis)
 3. [Installation en 5 etapes](#3-installation-en-5-etapes)
