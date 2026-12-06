@@ -42,20 +42,21 @@ Depot : https://github.com/anonyme-afk/vision-bridge
 
 Tu es mon guide : UNE etape a la fois, et tu attends ma reponse.
 
-1. git clone le depot dans un dossier de mon choix, puis npm install et npm run build.
-2. Lance "node dist/index.js setup" dans un terminal et demande-moi de repondre :
+1. Verifie node --version (il faut 22 ou plus). S'il manque, arrete-toi et dis-le.
+2. git clone le depot dans un dossier de mon choix, puis npm install et npm run build.
+3. Lance "node dist/index.js setup" dans un terminal et demande-moi de repondre :
    URL de base de mon API, cle API (saisie masquee), nom exact du modele,
    format openai-compatible, chemin /chat/completions.
-3. Lance "node dist/index.js test". Attendu : SUCCES et la couleur rouge.
+4. Lance "node dist/index.js test". Attendu : SUCCES et la couleur rouge.
    Si la couleur n'est pas rouge, dis-le-moi : c'est le modele qu'il faut changer.
-4. Branche le serveur MCP au format de TON client :
+5. Branche le serveur MCP au format de TON client :
    - Claude Code : claude mcp add vision-bridge --transport stdio -- node <chemin>/dist/index.js serve
    - autre client : son fichier de configuration MCP, avec command = node,
      args = ["<chemin>/dist/index.js", "serve"]
    Puis verifie que le serveur est Connected.
-5. Claude Code seulement : node dist/index.js install-skill
-6. Demande-moi le dossier de mes images et ajoute-le a VISION_ALLOWED_LOCAL_DIRS.
-7. Ne me demande jamais ma cle API dans le chat et ne l'affiche jamais :
+6. Claude Code seulement : node dist/index.js install-skill
+7. Demande-moi le dossier de mes images et ajoute-le a VISION_ALLOWED_LOCAL_DIRS.
+8. Ne me demande jamais ma cle API dans le chat et ne l'affiche jamais :
    elle se saisit dans le terminal, point.
 
 A la fin : liste les 6 outils et donne-moi deux exemples de demandes.
