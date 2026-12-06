@@ -1,0 +1,56 @@
+{
+  "name": "vision-bridge",
+  "version": "1.0.0",
+  "description": "Serveur MCP et Skill qui donnent a un assistant sans vision l'acces a un modele de vision configurable par l'utilisateur.",
+  "type": "module",
+  "bin": {
+    "vision-bridge": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "skills",
+    "examples",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json && tsc -p tsconfig.test.json",
+    "start": "node dist/index.js serve",
+    "dev": "tsx src/index.ts serve",
+    "setup": "node dist/index.js setup",
+    "test-connection": "node dist/index.js test",
+    "status": "node dist/index.js status",
+    "install-skill": "node dist/index.js install-skill",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "smoke": "tsx scripts/smoke.ts",
+    "verify:cli": "tsx scripts/verify-cli.ts",
+    "lint": "eslint .",
+    "check": "npm run build && npm run lint && npm run test"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.4.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@modelcontextprotocol/client": "^2.4.0",
+    "@types/node": "^24.0.0",
+    "eslint": "^9.39.5",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.1.2"
+  },
+  "keywords": [
+    "mcp",
+    "vision",
+    "claude-code",
+    "skill",
+    "image-analysis"
+  ],
+  "license": "MIT"
+}

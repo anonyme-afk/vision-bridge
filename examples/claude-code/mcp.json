@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "vision-bridge": {
+      "command": "node",
+      "args": [
+        "C:\\Users\\VOTRE_NOM\\vision-bridge\\dist\\index.js",
+        "serve"
+      ]
+    }
+  }
+}
