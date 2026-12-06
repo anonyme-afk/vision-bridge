@@ -9,7 +9,42 @@ serveur, en te guidant pour la cle API.
 
 ---
 
-## Le bloc a copier dans ton agent
+## Version courte (a copier telle quelle)
+
+Une seule chose a retenir : ce n'est pas un prompt pour *analyser des images*,
+c'est un prompt pour *installer et configurer* le serveur. L'agent clone, compile,
+lance la configuration, teste, branche le serveur MCP et t'explique quoi faire.
+
+```text
+Configure Vision Bridge pour moi depuis https://github.com/anonyme-afk/vision-bridge
+
+Tu es mon guide, pas un executeur muet : UNE etape a la fois, et tu attends ma reponse.
+
+1. Verifie node --version (il faut 22 ou plus). Si absent, dis-le et arrete-toi.
+2. Clone le depot dans un dossier de mon choix, puis npm install et npm run build.
+3. Lance "node dist/index.js setup" DANS UN TERMINAL VISIBLE et demande-moi d'y repondre :
+   URL de base de mon API, cle API (saisie masquee), nom exact du modele,
+   format openai-compatible, chemin /chat/completions.
+   Ne me demande JAMAIS la cle dans le chat et ne l'affiche jamais.
+4. Lance "node dist/index.js test". Attendu : SUCCES et la couleur rouge.
+   Si la couleur n'est pas rouge, dis-le-moi clairement : c'est le modele a changer.
+5. Enregistre le serveur MCP, puis verifie qu'il est Connected :
+   claude mcp add vision-bridge --transport stdio -- node <chemin>/dist/index.js serve
+   claude mcp get vision-bridge
+   Autre client (Codex, Cursor, agent maison) : memes commande et arguments,
+   dans SON format de configuration MCP. Le serveur MCP est standard, la Skill est
+   specifique a Claude Code.
+6. Installe la Skill : "node dist/index.js install-skill" (ou --project).
+   Demande-moi avant de remplacer une Skill existante.
+7. Demande-moi mon dossier d'images, puis ajoute-le a VISION_ALLOWED_LOCAL_DIRS
+   dans le fichier de configuration, sans toucher aux autres lignes.
+8. Termine par : la liste des 6 outils, deux exemples de demandes que je peux
+   maintenant faire, et la phrase "redemarre Claude Code".
+```
+
+---
+
+## Le bloc a copier dans ton agent (version detaillee)
 
 Copie tout ce qui est entre les lignes, remplace rien, envoie-le tel quel.
 
