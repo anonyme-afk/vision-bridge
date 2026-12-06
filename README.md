@@ -1,12 +1,18 @@
 # Vision Bridge
 
-Donne une **vision externe** a un assistant qui ne sait pas lire les images.
+Fait analyser tes images par **le modele de vision que tu choisis**, depuis
+n'importe quel agent : Claude Code, Codex, Cursor, un agent maison.
 
-Le modele principal reste votre assistant (Claude, par exemple). Vision Bridge
-ajoute un serveur MCP local et une Skill : l'assistant envoie l'image et une
-question a un **modele de vision que vous choisissez vous-meme**, puis utilise
-la reponse pour vous parler. Le module ne remplace pas l'assistant : il est
-ses yeux.
+**Pourquoi, maintenant que Claude lit les images lui-meme ?** Parce que tu veux
+decider quel modele regarde tes images : un modele moins cher, un modele
+meilleur sur une tache precise (lire une capture, extraire du texte, comparer
+des maquettes), ou un fournisseur que tu maitrises. Tu changes d'URL, de cle et
+de modele sans toucher au code, et sans changer d'assistant.
+
+Le modele principal reste ton assistant. Vision Bridge ajoute un serveur MCP
+local et une Skill : l'assistant envoie l'image et une question au modele de
+vision configure, puis utilise la reponse pour te parler. Le module ne remplace
+pas l'assistant : il est ses yeux.
 
 ```
 Utilisateur  ->  Assistant principal  ->  MCP Vision Bridge  ->  API de vision
@@ -14,28 +20,56 @@ Utilisateur  ->  Assistant principal  ->  MCP Vision Bridge  ->  API de vision
                         +---------------  analyse  <-----------------+
 ```
 
-Aucun fournisseur n'est impose. Vous renseignez l'URL de votre API, votre cle
-et l'identifiant exact du modele. Vous pouvez changer les trois a tout moment
-sans modifier le code.
+Aucun fournisseur n'est impose. Tu renseignes l'URL de ton API, ta cle et
+l'identifiant exact du modele. Les trois se changent a tout moment.
 
 ---
 
-## Donner le depot a un agent
+## Donne le depot a ton agent
 
-Tu ne veux pas taper les commandes toi-meme ? Donne simplement ceci a ton agent
-(Claude Code, Codex, Cursor, agent maison) :
+Ce n'est **pas** une demande d'analyse d'image : c'est une demande
+d'**installation et de configuration**. Tu donnes le lien, l'agent telecharge,
+compile, branche le serveur, t'aide a saisir l'URL et la cle API, teste avec
+une vraie image et te dit quoi faire ensuite.
+
+Copie ce bloc tel quel dans **Claude Code** :
 
 ```text
-Installe et configure Vision Bridge depuis https://github.com/anonyme-afk/vision-bridge
-en me guidant etape par etape. Ne me demande jamais ma cle API dans le chat :
-elle se saisit dans le terminal. Clone le depot, npm install, npm run build,
-puis lance node dist/index.js setup et dis-moi quoi repondre. Verifie ensuite avec
-npm run test-connection (attendu : SUCCES et la couleur rouge), enregistre le
-serveur MCP, installe la Skill, et explique-moi comment autoriser mon dossier
-d'images (VISION_ALLOWED_LOCAL_DIRS).
+Configure Vision Bridge pour moi depuis https://github.com/anonyme-afk/vision-bridge
+
+Tu es mon guide : UNE etape a la fois, et tu attends ma reponse.
+
+REGLES ABSOLUES
+- Ne me demande JAMAIS ma cle API dans le chat et ne l'affiche jamais.
+  Elle se saisit uniquement dans le terminal.
+- Ne l'ecris pas non plus dans un fichier suivi par Git.
+
+ETAPES
+1. Verifie node --version (il faut 22 ou plus). Si absent, arrete-toi et dis-le.
+2. git clone https://github.com/anonyme-afk/vision-bridge.git, puis
+   npm install et npm run build dans le dossier.
+3. Lance "node dist/index.js setup" dans un terminal visible, et dis-moi d'y repondre :
+   URL de base de mon API, cle API (saisie masquee), nom exact du modele,
+   format openai-compatible, chemin /chat/completions.
+4. Lance "node dist/index.js test". Attendu : SUCCES et la couleur rouge.
+   Si ce n'est pas rouge, le modele ne voit pas les images : dis-le clairement.
+5. Enregistre le serveur MCP :
+   claude mcp add vision-bridge --transport stdio -- node <chemin>/dist/index.js serve
+   Puis verifie : claude mcp get vision-bridge doit afficher Connected.
+6. Installe la Skill : node dist/index.js install-skill
+   Demande-moi avant de remplacer une Skill existante.
+7. Demande-moi mon dossier d'images, puis ajoute-le a VISION_ALLOWED_LOCAL_DIRS
+   dans le fichier de configuration, sans toucher aux autres lignes.
+8. Termine par : la liste des 6 outils, deux exemples de demandes que je peux
+   faire maintenant, et la phrase "redemarre Claude Code".
 ```
 
-Le texte detaille, avec les huit etapes et les regles de securite, est dans
+Pour **Codex, Cursor ou un autre agent** : meme lien, memes etapes, sauf
+l'etape 5, ou tu ajoutes la meme commande et les memes arguments dans **son**
+fichier de configuration MCP. Le serveur MCP est standard ; seule la Skill
+`SKILL.md` est propre a Claude Code.
+
+Le texte detaille (huit etapes, variantes par client, erreurs a eviter) est dans
 [AGENT-SETUP.md](AGENT-SETUP.md).
 
 ---
@@ -108,7 +142,7 @@ Resultat : un fichier ecrit **hors du projet**, dans
 
 ## Sommaire
 
-0. [Donner le depot a un agent](#donner-le-depot-a-un-agent)
+0. [Donne le depot a ton agent](#donne-le-depot-a-ton-agent)
 0b. [Configuration simple (5 minutes)](#configuration-simple-5-minutes)
 1. [Ce que fait le projet](#1-ce-que-fait-le-projet)
 2. [Prerequis](#2-prerequis)

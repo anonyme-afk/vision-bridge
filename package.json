@@ -1,7 +1,7 @@
 {
   "name": "vision-bridge",
   "version": "1.0.0",
-  "description": "Serveur MCP et Skill qui donnent a un assistant sans vision l'acces a un modele de vision configurable par l'utilisateur.",
+  "description": "Serveur MCP et Skill pour faire analyser des images par le modele de vision que l'utilisateur choisit (URL, cle et modele configurables, sans modifier le code).",
   "type": "module",
   "bin": {
     "vision-bridge": "dist/index.js"

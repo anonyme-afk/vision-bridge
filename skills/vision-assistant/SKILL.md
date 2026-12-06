@@ -1,6 +1,6 @@
 ---
 name: vision-assistant
-description: Donne une vision externe a un modele qui ne peut pas lire les images. Utiliser des qu'une demande porte sur une image, une photo, une capture d'ecran, un graphique, un diagramme, un schema ou du texte present dans une image (lire, decrire, comparer, extraire, diagnostiquer), via les outils MCP vision-bridge (analyze_image, describe_image, compare_images, test_vision_connection, forget_image, get_vision_status).
+description: Fait analyser une image, une photo, une capture d'ecran, un graphique, un diagramme, un schema ou du texte present dans une image par le modele de vision externe configure par l'utilisateur, via les outils MCP vision-bridge (analyze_image, describe_image, compare_images, test_vision_connection, forget_image, get_vision_status). Utiliser quand l'utilisateur veut un autre modele que celui de la conversation, quand il demande explicitement le modele de vision configure, ou quand l'image n'existe que comme chemin, URL ou donnees fournies.
 ---
 
 # Vision Assistant
@@ -9,6 +9,21 @@ Ce projet fournit des outils MCP qui envoient une image a un modele de vision
 configure par l'utilisateur. Tu restes l'assistant principal : le modele de
 vision est seulement **tes yeux**. Utilise-le pour obtenir une observation
 fiable, puis reponds toi-meme.
+
+## Si tu vois deja les images
+
+Un modele multimodal sait lire une image qu'on lui montre. Dans ce cas,
+n'appelle ces outils que si :
+
+- l'utilisateur demande explicitement le modele de vision configure, ou veut
+  changer de modele pour une raison precise (cout, specialisation, fournisseur) ;
+- l'image n'est pas dans ta conversation mais existe comme chemin local, URL
+  ou donnees que l'utilisateur te fournit ;
+- l'utilisateur veut un second avis ou une extraction ciblee sur une image
+  deja vue.
+
+Sinon, traite l'image directement : un appel de vision externe coute un appel
+API et n'apporte rien.
 
 Les outils arrivent avec le serveur MCP `vision-bridge`, dont le nom de prefixe
 peut varier selon le client (`mcp__vision_bridge__analyze_image` ou
