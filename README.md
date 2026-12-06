@@ -20,6 +20,26 @@ sans modifier le code.
 
 ---
 
+## Donner le depot a un agent
+
+Tu ne veux pas taper les commandes toi-meme ? Donne simplement ceci a ton agent
+(Claude Code, Codex, Cursor, agent maison) :
+
+```text
+Installe et configure Vision Bridge depuis https://github.com/anonyme-afk/vision-bridge
+en me guidant etape par etape. Ne me demande jamais ma cle API dans le chat :
+elle se saisit dans le terminal. Clone le depot, npm install, npm run build,
+puis lance node dist/index.js setup et dis-moi quoi repondre. Verifie ensuite avec
+npm run test-connection (attendu : SUCCES et la couleur rouge), enregistre le
+serveur MCP, installe la Skill, et explique-moi comment autoriser mon dossier
+d'images (VISION_ALLOWED_LOCAL_DIRS).
+```
+
+Le texte detaille, avec les huit etapes et les regles de securite, est dans
+[AGENT-SETUP.md](AGENT-SETUP.md).
+
+---
+
 ## Configuration simple (5 minutes)
 
 Tu n'as besoin que de **trois informations**. Le reste a des valeurs par defaut.
@@ -88,7 +108,8 @@ Resultat : un fichier ecrit **hors du projet**, dans
 
 ## Sommaire
 
-0. [Configuration simple (5 minutes)](#configuration-simple-5-minutes)
+0. [Donner le depot a un agent](#donner-le-depot-a-un-agent)
+0b. [Configuration simple (5 minutes)](#configuration-simple-5-minutes)
 1. [Ce que fait le projet](#1-ce-que-fait-le-projet)
 2. [Prerequis](#2-prerequis)
 3. [Installation en 5 etapes](#3-installation-en-5-etapes)
